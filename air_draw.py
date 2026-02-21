@@ -3,7 +3,6 @@ import mediapipe as mp
 import numpy as np
 import datetime
 
-# ---------------- INIT ----------------
 mp_hands = mp.solutions.hands
 hands = mp_hands.Hands(
     min_detection_confidence=0.7,
@@ -24,9 +23,8 @@ eraser_thickness = 40
 fullscreen = False
 is_eraser = False
 
-# IMPORTANT: Dark gray instead of pure black
-DRAW_BLACK = (30, 30, 30)      # looks black
-ERASE_COLOR = (0, 0, 0)        # real erase
+DRAW_BLACK = (30, 30, 30)      
+ERASE_COLOR = (0, 0, 0)        
 
 # Colors (BGR)
 colors = [
@@ -42,7 +40,7 @@ colors = [
 
 current_color = (255,0,0)
 
-# ---------------- Finger Detection ----------------
+# Finger Detection
 def fingers_up(hand):
     tips = [8,12,16,20]
     fingers = []
@@ -64,7 +62,6 @@ def is_selection_mode(hand):
 def is_fist(hand):
     return sum(fingers_up(hand)) == 0
 
-# ---------------- MAIN LOOP ----------------
 cv2.namedWindow("Air Drawing Pro", cv2.WINDOW_NORMAL)
 
 while True:
